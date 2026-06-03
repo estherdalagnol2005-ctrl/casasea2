@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -3336,6 +3335,153 @@ body {
   #casa-sea-footer .sea-footer-wrap {
     width: min(100% - 34px, 620px) !important;
   }
+}
+</style>
+
+
+
+<!-- Ajuste final: header azul no tom do footer + bordas laterais estilo referência -->
+<style>
+:root {
+  --sea-frame-color: #06306f;
+  --sea-frame-color-deep: #08245a;
+  --sea-frame-color-soft: #005076;
+  --sea-frame-size: clamp(8px, 0.9vw, 16px);
+}
+
+html,
+body {
+  background: var(--sea-frame-color) !important;
+}
+
+body {
+  position: relative;
+}
+
+/* Bordas laterais fixas, como a moldura verde da referência BOA-BAO */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--sea-frame-size);
+  z-index: 99999;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--sea-frame-color-deep) 0%,
+    var(--sea-frame-color) 44%,
+    var(--sea-frame-color-soft) 100%
+  );
+}
+
+body::before {
+  left: 0;
+}
+
+body::after {
+  right: 0;
+}
+
+/* Header no mesmo tom do footer */
+#casa-sea-hero .sea-header {
+  background:
+    radial-gradient(circle at 12% 24%, rgba(255,255,255,.08) 0%, rgba(255,255,255,.025) 28%, transparent 56%),
+    radial-gradient(circle at 86% 72%, rgba(0,168,210,.16) 0%, rgba(0,168,210,.045) 36%, transparent 66%),
+    linear-gradient(135deg, var(--sea-frame-color-deep) 0%, var(--sea-frame-color) 58%, var(--sea-frame-color-soft) 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 12px 34px rgba(6,48,111,.18) !important;
+  padding-left: max(clamp(22px, 5vw, 72px), calc(var(--sea-frame-size) + 24px)) !important;
+  padding-right: max(clamp(22px, 5vw, 72px), calc(var(--sea-frame-size) + 24px)) !important;
+}
+
+#casa-sea-hero .sea-nav a {
+  color: rgba(255,255,255,.78) !important;
+}
+
+#casa-sea-hero .sea-nav a::after {
+  background: rgba(255,255,255,.72) !important;
+}
+
+#casa-sea-hero .sea-nav a:hover {
+  color: #ffffff !important;
+}
+
+#casa-sea-hero .sea-header-logo img {
+  filter: drop-shadow(0 5px 16px rgba(0,0,0,.14));
+}
+
+/* Menu mobile acompanha o novo header azul */
+#casa-sea-hero .sea-menu-toggle {
+  border-color: rgba(255,255,255,.24) !important;
+  background: rgba(255,255,255,.08) !important;
+}
+
+#casa-sea-hero .sea-menu-toggle span {
+  background: #ffffff !important;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --sea-frame-size: 7px;
+  }
+
+  #casa-sea-hero .sea-header {
+    padding-left: calc(var(--sea-frame-size) + 18px) !important;
+    padding-right: calc(var(--sea-frame-size) + 18px) !important;
+  }
+}
+</style>
+
+
+
+<!-- Ajuste final solicitado: remover faixa entre hero e segunda dobra + azul sólido sem degradê -->
+<style>
+:root {
+  --sea-frame-color: #06306f !important;
+  --sea-frame-color-deep: #06306f !important;
+  --sea-frame-color-soft: #06306f !important;
+}
+
+/* Remove somente o respiro/faixa decorativa entre a hero e a segunda dobra */
+#sea-hero-breath {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+/* Remove o degradê/linha superior da segunda dobra para não criar faixa entre as seções */
+#casa-chef-editorial .chef-section-transition {
+  display: none !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#casa-chef-editorial .chef-section-transition::after {
+  display: none !important;
+}
+
+/* Header em azul único, sem degradê, sem sombra e sem linha */
+#casa-sea-hero .sea-header {
+  background: #06306f !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Bordas laterais na mesma cor sólida do header/footer */
+body::before,
+body::after {
+  background: #06306f !important;
+  box-shadow: none !important;
 }
 </style>
 
